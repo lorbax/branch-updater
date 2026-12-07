@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "branch-updater"
+version = "0.1.0"
+description = "Scheduled Git rebases with optional AI-assisted conflict resolution"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.scripts]
+branch-updater = "branch_updater.cli:main"
+
+[tool.setuptools]
+packages = ["branch_updater"]
