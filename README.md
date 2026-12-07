@@ -42,6 +42,12 @@ your checkout's path and `base` to the upstream branch, such as `main` or
 `check` runs in the rebased checkout. A failure prevents the update. Each
 Git command, check, and AI attempt has a 600-second timeout by default.
 
+If your local branch is based on another contributor's branch, the updater
+keeps using the configured `base` after that branch is merged. Change `base`
+in `branches.toml` to the branch that received the merge, such as `master` or
+`main`, before the next run. If upstream deletes the contributor's branch
+while it is still configured as the base, the fetch fails.
+
 Use upstream branches that advance by fast-forward. If an upstream branch is
 force-pushed, reconcile your local branch manually before the next run. A plain
 rebase can replay commits that upstream dropped.
